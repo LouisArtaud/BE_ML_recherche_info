@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+networkx
+sentence-transformers
+nltk
+faiss-cpu
+jupyter
+ipykernel
+tqdm
