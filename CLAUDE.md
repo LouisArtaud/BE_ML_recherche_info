@@ -22,7 +22,7 @@ Infos disponibles par article : titre, résumé, auteurs, année, références, 
 
 ## Données (`data/`, jamais commitées) — structure vérifiée
 - `corpus.jsonl` : 25 657 articles. Champs : `_id`, `title`, `text` (= résumé), `metadata` = dict {`authors` (ids), `year`, `cited_by` (ids), `references` (ids)}.
-- `queries.jsonl` : 1 000 requêtes. Champs : `_id`, `text` (= **titre** seulement, pas de résumé), `metadata` (mêmes clés). Les requêtes ne sont pas toutes dans le corpus.
+- `queries.jsonl` : 1 000 requêtes. Champs : `_id`, `text` (= **titre** seulement, pas de résumé), `metadata` (mêmes clés). Aucune requête n’est dans le corpus (0/1 000 ids) : jamais de résumé pour une requête.
 - `valid.tsv` : colonnes `query-id`, `corpus-id`, `score` (0/1, en-tête présent). 700 requêtes, 27-30 candidats et 2-5 positifs par requête (3 450 positifs / 17 500 négatifs). Tous les candidats sont dans le corpus.
 - Les ~300 requêtes restantes servent probablement au test → `test_final.tsv` fourni plus tard, prédictions à déposer sur Kaggle (lien et format à venir).
 - **Point clé à expliquer à Louis et dans le rapport** : 65 % des positifs (2 260/3 450) figurent déjà dans `metadata.references` de la requête, et 0 négatif. Le signal « structure » est donc très fort, mais il ne couvre pas tous les positifs : le texte (creux/dense) reste nécessaire pour le reste. Vérifier que ça tient aussi sur le test avant de s'appuyer dessus.
