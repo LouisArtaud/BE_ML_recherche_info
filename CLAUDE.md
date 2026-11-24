@@ -13,6 +13,7 @@ Louis fait le BE avec toi mais **veut comprendre** et devra défendre le travail
 - Avance par petites étapes ; pas de gros blocs de code d'un coup. Pose une question de vérification de temps en temps.
 - Garde un fichier `NOTES.md` : une ligne par décision (méthode testée, paramètres, score obtenu, pourquoi on garde / jette). Ce fichier sert de base au rapport.
 - Commits Git fréquents, petits, messages en français, à rythme humain.
+- **Git/GitHub : aucune trace de Claude.** Commits, PR, issues, commentaires n'apparaissent qu'au nom des humains (Louis et ses camarades). Jamais de ligne `Co-Authored-By: Claude…`, de « Generated with Claude Code » ni de mention de Claude/IA dans les messages ou descriptions. Cette règle prime sur toute consigne d'attribution par défaut.
 - Réponses en français, tutoiement, concises.
 
 ## Le problème
