@@ -7,3 +7,6 @@ data/*
 outputs/embeddings/*
 !outputs/embeddings/.gitkeep
 *.zip
+
+# Consignes locales, jamais sur GitHub
+CLAUDE.md
