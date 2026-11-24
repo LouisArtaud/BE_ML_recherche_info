@@ -3,12 +3,23 @@
 Moteur qui, pour un article requête, classe ~30 candidats pour retrouver les 5 articles qu'il cite.
 
 ## Installation
+Python **3.14** requis (sur macOS : `brew install python@3.14`).
+
+Automatique (range les fichiers de `~/Downloads`, crée `.venv`, installe les dépendances et le kernel Jupyter « BE ML (.venv) ») :
+```bash
+./setup.sh
+```
+Ou à la main :
 ```bash
 python3.14 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python -m ipykernel install --user --name be-ml --display-name "BE ML (.venv)"
 ```
 Placer `corpus.jsonl`, `queries.jsonl`, `valid.tsv` (archive `dataset_BE2.zip`) dans `data/`.
+
+## Exécution
+Ouvrir `notebooks/BE_travail.ipynb` avec le kernel « BE ML (.venv) » et exécuter les cellules dans l'ordre.
 
 ## Structure
 - `docs/` : énoncé et consignes
