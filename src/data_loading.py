@@ -23,3 +23,14 @@ def load_corpus(path=DATA_DIR / "corpus.jsonl"):
 def load_queries(path=DATA_DIR / "queries.jsonl"):
     """Requêtes : {_id: {"_id", "text" (titre seul), "metadata"}}."""
     return load_jsonl(path)
+
+
+def load_qrels(path=DATA_DIR / "valid.tsv"):
+    """Paires de validation : {query_id: {corpus_id: 0/1}} (1 = cité par la requête)."""
+    qrels = {}
+    with open(path, encoding="utf-8") as f:
+        next(f)  # saute l'en-tête : query-id, corpus-id, score
+        for line in f:
+            query_id, doc_id, score = line.strip().split("\t")
+            qrels.setdefault(query_id, {})[doc_id] = int(score)
+    return qrels
