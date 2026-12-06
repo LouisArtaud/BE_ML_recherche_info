@@ -21,6 +21,8 @@ Placer `corpus.jsonl`, `queries.jsonl`, `valid.tsv` (archive `dataset_BE2.zip`) 
 ## Exécution
 Ouvrir `notebooks/BE_travail.ipynb` avec le kernel « BE ML (.venv) » et exécuter les cellules dans l'ordre.
 
+Au premier lancement, les modèles sentence-transformers sont téléchargés depuis Hugging Face et les embeddings du corpus sont calculés puis enregistrés dans `outputs/embeddings/` (fichiers `.npy`, non versionnés). Ça prend une dizaine de minutes en tout ; les lancements suivants rechargent simplement les fichiers.
+
 ## Structure
 - `docs/` : énoncé et consignes
 - `notebooks/` : notebook fourni + notebook de travail
