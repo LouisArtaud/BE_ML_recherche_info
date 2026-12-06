@@ -1,14 +1,13 @@
-"""Chargement des données du BE : corpus, requêtes et paires de validation."""
 import csv
 import json
-from collections import defaultdict
 from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+# dossier data/ à la racine du projet (marche quel que soit l'endroit d'où on lance le code)
+DATA_DIR = Path(__file__).parent.parent / "data"
 
 
 def load_jsonl(path):
-    """Lit un fichier .jsonl (un objet JSON par ligne) -> dict {_id: article}."""
+    # chaque ligne du fichier est un article au format json, on les range par identifiant
     docs = {}
     with open(path, encoding="utf-8") as f:
         for line in f:
@@ -18,19 +17,21 @@ def load_jsonl(path):
 
 
 def load_corpus(path=DATA_DIR / "corpus.jsonl"):
-    """Corpus : {_id: {"_id", "title", "text" (résumé), "metadata"}}."""
     return load_jsonl(path)
 
 
 def load_queries(path=DATA_DIR / "queries.jsonl"):
-    """Requêtes : {_id: {"_id", "text" (titre seul), "metadata"}}."""
     return load_jsonl(path)
 
 
 def load_qrels(path=DATA_DIR / "valid.tsv"):
-    """Paires annotées -> {query_id: {corpus_id: 0/1}} (1 = candidat cité par la requête)."""
-    qrels = defaultdict(dict)
+    # qrels[requete][candidat] = 1 si le candidat est cité par la requête, 0 sinon
+    qrels = {}
     with open(path, encoding="utf-8") as f:
-        for row in csv.DictReader(f, delimiter="\t"):  # en-tête : query-id, corpus-id, score
-            qrels[row["query-id"]][row["corpus-id"]] = int(row["score"])
-    return dict(qrels)
+        reader = csv.DictReader(f, delimiter="\t")
+        for row in reader:
+            q = row["query-id"]
+            if q not in qrels:
+                qrels[q] = {}
+            qrels[q][row["corpus-id"]] = int(row["score"])
+    return qrels
