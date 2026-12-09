@@ -10,3 +10,6 @@ outputs/embeddings/*
 
 # Consignes locales, jamais sur GitHub
 CLAUDE.md
+
+# essais de soumission sur valid.tsv (juste pour vérifier le format)
+outputs/submissions/essai_*

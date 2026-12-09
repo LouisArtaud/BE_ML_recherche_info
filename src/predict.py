@@ -1,0 +1,33 @@
+import csv
+
+import numpy as np
+
+from src.dense import encode
+from src.graph import graph_scores, moyenne_voisins
+from src.hybrid import normalise, somme_ponderee
+
+
+def moteur_final(corpus, queries, paires, G):
+    # le moteur gardé à l'étape 8 : dense + voisins, plus 0,3 x log du degré entrant
+    # paires[requete] = liste des candidats (pas besoin des labels)
+    # G doit être construit sans les liens entre ces requêtes et leurs candidats
+    ids = list(corpus) + list(queries)
+    Z = np.vstack([
+        encode("all-mpnet-base-v2", [corpus[d]["title"] for d in corpus], "titres_all-mpnet-base-v2.npy"),
+        encode("all-mpnet-base-v2", [queries[q]["text"] for q in queries], "queries_all-mpnet-base-v2.npy"),
+    ])
+    Zq = moyenne_voisins(G, ids, Z, "sortants", 0.5)
+    Zc = moyenne_voisins(G, ids, Z, "entrants", 0.25)
+    voisins = graph_scores(paires, ids, Zq, Zc)
+    log_degre = {q: {c: np.log1p(G.in_degree(c)) for c in paires[q]} for q in paires}
+    return somme_ponderee([(normalise(voisins), 1), (normalise(log_degre), 0.3)], paires)
+
+
+def ecrire_soumission(scores, chemin):
+    # une ligne par paire (requête, candidat) avec le score du moteur, mêmes colonnes que valid.tsv
+    with open(chemin, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["query-id", "corpus-id", "score"])
+        for q in scores:
+            for c in scores[q]:
+                w.writerow([q, c, round(scores[q][c], 6)])
