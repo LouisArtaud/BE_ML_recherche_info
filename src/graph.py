@@ -1,4 +1,6 @@
 import networkx as nx
+import numpy as np
+from sklearn.metrics.pairwise import cosine_similarity
 
 
 def build_graph(corpus, queries, paires):
@@ -24,3 +26,29 @@ def build_graph(corpus, queries, paires):
             if G.has_edge(c, q):
                 G.remove_edge(c, q)
     return G
+
+
+def moyenne_voisins(G, ids, Z, sens, lam):
+    # z'_u = lam * z_u + (1 - lam) * moyenne des vecteurs des voisins de u (§15.3)
+    # Z : une ligne par article, dans l'ordre de ids
+    A = nx.to_scipy_sparse_array(G, nodelist=ids)  # A[i, j] = 1 si i cite j
+    if sens == "entrants":
+        A = A.T  # les articles qui citent u
+    elif sens == "les deux":
+        A = ((A + A.T) > 0).astype(float)
+    deg = A.sum(axis=1)
+    moy = (A @ Z) / np.maximum(deg, 1)[:, None]
+    Z2 = lam * Z + (1 - lam) * moy
+    Z2[deg == 0] = Z[deg == 0]  # sans voisin, on garde le vecteur de départ
+    return Z2
+
+
+def graph_scores(qrels, ids, Zq, Zc):
+    # cosinus entre la requête (vecteur pris dans Zq) et ses candidats (pris dans Zc)
+    ligne = {x: i for i, x in enumerate(ids)}
+    scores = {}
+    for q, cands in qrels.items():
+        cands = list(cands)
+        sims = cosine_similarity(Zq[[ligne[q]]], Zc[[ligne[c] for c in cands]])[0]
+        scores[q] = dict(zip(cands, sims))
+    return scores
