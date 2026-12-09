@@ -21,7 +21,10 @@ Placer `corpus.jsonl`, `queries.jsonl`, `valid.tsv` (archive `dataset_BE2.zip`) 
 ## Exécution
 Ouvrir `notebooks/BE_travail.ipynb` avec le kernel « BE ML (.venv) » et exécuter les cellules dans l'ordre.
 
-Au premier lancement, les modèles sentence-transformers sont téléchargés depuis Hugging Face et les embeddings du corpus sont calculés puis enregistrés dans `outputs/embeddings/` (fichiers `.npy`, non versionnés). Ça prend une dizaine de minutes en tout ; les lancements suivants rechargent simplement les fichiers. La partie thématique (LDA, 3 modèles) ajoute environ 2 min et la partie 8 (moyenne des voisins, une cinquantaine de variantes) environ 1 min, la combinaison des scores (partie 10) une vingtaine de secondes : le notebook complet tourne en 5 min environ une fois les embeddings en cache.
+Au premier lancement, les modèles sentence-transformers sont téléchargés depuis Hugging Face et les embeddings du corpus sont calculés puis enregistrés dans `outputs/embeddings/` (fichiers `.npy`, non versionnés). Ça prend une dizaine de minutes en tout ; les lancements suivants rechargent simplement les fichiers. La partie thématique (LDA, 3 modèles) ajoute environ 2 min et la partie 8 (moyenne des voisins, une cinquantaine de variantes) environ 1 min, la combinaison des scores (partie 10) une vingtaine de secondes : le notebook complet tourne en 6 min environ une fois les embeddings en cache.
+
+## Prédictions sur le test
+Placer `test_final.tsv` dans `data/`, puis exécuter la partie 11 du notebook : le graphe est reconstruit sans les liens entre les requêtes (validation et test) et leurs candidats, et les scores du moteur retenu sont écrits dans `outputs/submissions/best_comb.csv` (une ligne par paire : `query-id`, `corpus-id`, `score`).
 
 ## Structure
 - `docs/` : énoncé et consignes
