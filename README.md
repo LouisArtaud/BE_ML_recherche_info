@@ -21,7 +21,7 @@ Placer `corpus.jsonl`, `queries.jsonl`, `valid.tsv` (archive `dataset_BE2.zip`) 
 ## Exécution
 Ouvrir `notebooks/BE_travail.ipynb` avec le kernel « BE ML (.venv) » et exécuter les cellules dans l'ordre.
 
-Au premier lancement, les modèles sentence-transformers sont téléchargés depuis Hugging Face et les embeddings du corpus sont calculés puis enregistrés dans `outputs/embeddings/` (fichiers `.npy`, non versionnés). Ça prend une dizaine de minutes en tout ; les lancements suivants rechargent simplement les fichiers. La partie thématique (LDA, 3 modèles) ajoute environ 2 min et la partie 8 (moyenne des voisins, une cinquantaine de variantes) environ 1 min : le notebook complet tourne en 4 min 40 environ une fois les embeddings en cache.
+Au premier lancement, les modèles sentence-transformers sont téléchargés depuis Hugging Face et les embeddings du corpus sont calculés puis enregistrés dans `outputs/embeddings/` (fichiers `.npy`, non versionnés). Ça prend une dizaine de minutes en tout ; les lancements suivants rechargent simplement les fichiers. La partie thématique (LDA, 3 modèles) ajoute environ 2 min et la partie 8 (moyenne des voisins, une cinquantaine de variantes) environ 1 min, la combinaison des scores (partie 10) une vingtaine de secondes : le notebook complet tourne en 5 min environ une fois les embeddings en cache.
 
 ## Structure
 - `docs/` : énoncé et consignes
