@@ -6,10 +6,3 @@ data/*
 !data/.gitkeep
 outputs/embeddings/*
 !outputs/embeddings/.gitkeep
-*.zip
-
-# Consignes locales, jamais sur GitHub
-CLAUDE.md
-
-# essais de soumission sur valid.tsv (juste pour vérifier le format)
-outputs/submissions/essai_*

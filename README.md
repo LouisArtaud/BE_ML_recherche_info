@@ -1,15 +1,10 @@
-# BE MOD 7.2 — Recherche d'information dans la littérature scientifique
+# BE MOD 7.2 : recherche d'information dans la littérature scientifique
 
 Moteur qui, pour un article requête, classe ~30 candidats pour retrouver les 5 articles qu'il cite.
 
 ## Installation
-Python **3.14** requis (sur macOS : `brew install python@3.14`).
+Python 3.14 requis (sur macOS : `brew install python@3.14`).
 
-Automatique (range les fichiers de `~/Downloads`, crée `.venv`, installe les dépendances et le kernel Jupyter « BE ML (.venv) ») :
-```bash
-./setup.sh
-```
-Ou à la main :
 ```bash
 python3.14 -m venv .venv
 source .venv/bin/activate
@@ -28,11 +23,8 @@ Placer `test_final.tsv` et `sample_submission.csv` dans `data/`, puis exécuter 
 - `best_comb_auc.csv` : le score continu du moteur, c'est le fichier déposé (le leaderboard est noté avec l'AUC) ;
 - `best_comb.csv` : la même chose en 0/1 (1 pour les 5 premiers candidats de chaque requête).
 
-`python -m src.soumission_auc` (depuis la racine, environ 1 min) refait le fichier déposé et compare, sur la validation, l'AUC des 0/1, du score centré-réduit et du score brut.
-
 ## Structure
-- `docs/` : énoncé et consignes
-- `notebooks/` : notebook fourni + notebook de travail
+- `notebooks/` : notebook de travail
 - `src/` : code réutilisable (chargement, évaluation, méthodes)
 - `outputs/` : embeddings, soumissions
 - `report/` : rapport PDF
