@@ -23,11 +23,12 @@ def moteur_final(corpus, queries, paires, G):
     return somme_ponderee([(normalise(voisins), 1), (normalise(log_degre), 0.3)], paires)
 
 
-def ecrire_soumission(scores, chemin):
-    # une ligne par paire (requête, candidat) avec le score du moteur, mêmes colonnes que valid.tsv
+def ecrire_soumission(scores, chemin, lignes):
+    # format Kaggle : RowId, query-id, corpus-id, score, dans l'ordre de lignes (celui de sample_submission.csv)
+    # score = 1 pour les 5 meilleurs candidats de chaque requête, 0 sinon (la même règle que P@5)
+    top5 = {q: sorted(scores[q], key=scores[q].get, reverse=True)[:5] for q in scores}
     with open(chemin, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        w.writerow(["query-id", "corpus-id", "score"])
-        for q in scores:
-            for c in scores[q]:
-                w.writerow([q, c, round(scores[q][c], 6)])
+        w.writerow(["RowId", "query-id", "corpus-id", "score"])
+        for i, (q, c) in enumerate(lignes, start=1):
+            w.writerow([i, q, c, int(c in top5[q])])
