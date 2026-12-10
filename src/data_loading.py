@@ -2,7 +2,7 @@ import csv
 import json
 from pathlib import Path
 
-# dossier data/ à la racine du projet (marche quel que soit l'endroit d'où on lance le code)
+# dossier data/ à la racine du projet
 DATA_DIR = Path(__file__).parent.parent / "data"
 
 
@@ -35,3 +35,16 @@ def load_qrels(path=DATA_DIR / "valid.tsv"):
                 qrels[q] = {}
             qrels[q][row["corpus-id"]] = int(row["score"])
     return qrels
+
+
+def load_paires(path=DATA_DIR / "test_final.tsv"):
+    # comme load_qrels, mais sans les labels (le test n'en a pas) : paires[requete] = liste des candidats
+    paires = {}
+    with open(path, encoding="utf-8") as f:
+        reader = csv.DictReader(f, delimiter="\t")
+        for row in reader:
+            q = row["query-id"]
+            if q not in paires:
+                paires[q] = []
+            paires[q].append(row["corpus-id"])
+    return paires
