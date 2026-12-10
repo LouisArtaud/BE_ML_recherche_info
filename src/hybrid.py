@@ -3,8 +3,7 @@ from sklearn.linear_model import LogisticRegression
 
 
 def normalise(scores):
-    # centrer-réduire les scores de chaque requête (§2.8) : moyenne 0 et écart-type 1 sur ses candidats
-    # on ne regarde que les scores, pas les labels, donc ça marche aussi sur le test
+    # centrer-réduire les scores des candidats de chaque requête (sans les labels, donc ok pour le test)
     out = {}
     for q, cands in scores.items():
         v = np.array(list(cands.values()), dtype=float)
@@ -32,8 +31,7 @@ def tableau(liste, qrels, qs):
 
 
 def logreg_cv(liste, qrels, k=5, C=1.0):
-    # régression logistique (§7.3) sur les scores normalisés, validation croisée par requête (§4.2) :
-    # chaque requête est notée par un modèle appris sans elle
+    # validation croisée par requête : chaque requête est notée par un modèle appris sans elle
     paquets = plis(qrels, k)
     scores, coefs = {}, []
     for i in range(k):

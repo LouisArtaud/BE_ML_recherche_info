@@ -18,7 +18,6 @@ def build_graph(corpus, queries, paires):
                 G.add_edge(b, a)
 
     # fuite : on enlève les liens entre une requête et ses propres candidats, dans les deux sens
-    # (paires = qrels, ou les paires du test : on ne regarde que les candidats, pas les labels)
     for q, cands in paires.items():
         for c in cands:
             if G.has_edge(q, c):
@@ -29,8 +28,7 @@ def build_graph(corpus, queries, paires):
 
 
 def moyenne_voisins(G, ids, Z, sens, lam):
-    # z'_u = lam * z_u + (1 - lam) * moyenne des vecteurs des voisins de u (§15.3)
-    # Z : une ligne par article, dans l'ordre de ids
+    # z'_u = lam * z_u + (1 - lam) * moyenne des voisins de u, Z dans l'ordre de ids
     A = nx.to_scipy_sparse_array(G, nodelist=ids)  # A[i, j] = 1 si i cite j
     if sens == "entrants":
         A = A.T  # les articles qui citent u

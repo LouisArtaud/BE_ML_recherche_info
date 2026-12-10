@@ -8,9 +8,7 @@ from src.hybrid import normalise, somme_ponderee
 
 
 def moteur_final(corpus, queries, paires, G):
-    # le moteur gardé à l'étape 8 : dense + voisins, plus 0,3 x log du degré entrant
-    # paires[requete] = liste des candidats (pas besoin des labels)
-    # G doit être construit sans les liens entre ces requêtes et leurs candidats
+    # dense + voisins + 0,3 x log du degré entrant, G sans les liens requête-candidat
     ids = list(corpus) + list(queries)
     Z = np.vstack([
         encode("all-mpnet-base-v2", [corpus[d]["title"] for d in corpus], "titres_all-mpnet-base-v2.npy"),
@@ -24,9 +22,7 @@ def moteur_final(corpus, queries, paires, G):
 
 
 def ecrire_soumission(scores, chemin, lignes, zero_un=True):
-    # format Kaggle : RowId, query-id, corpus-id, score, dans l'ordre de lignes (celui de sample_submission.csv)
-    # zero_un : 1 pour les 5 meilleurs candidats de chaque requête, 0 sinon (la même règle que P@5)
-    # sinon on écrit le score du moteur (Kaggle note avec l'AUC, il lui faut un classement)
+    # format Kaggle, zero_un : 1 pour les 5 meilleurs candidats de chaque requête
     top5 = {q: sorted(scores[q], key=scores[q].get, reverse=True)[:5] for q in scores}
     with open(chemin, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)

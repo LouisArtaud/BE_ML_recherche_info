@@ -2,7 +2,7 @@ import csv
 import json
 from pathlib import Path
 
-# dossier data/ à la racine du projet (marche quel que soit l'endroit d'où on lance le code)
+# dossier data/ à la racine du projet
 DATA_DIR = Path(__file__).parent.parent / "data"
 
 
